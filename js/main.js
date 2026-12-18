@@ -14,12 +14,20 @@ toggle.addEventListener("click", () => {
   toggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
 });
 
-nav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Abrir menú");
-  });
+function cerrarMenu() {
+  nav.classList.remove("is-open");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "Abrir menú");
+}
+
+nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", cerrarMenu));
+
+// La tecla Escape también cierra el menú
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && nav.classList.contains("is-open")) {
+    cerrarMenu();
+    toggle.focus();
+  }
 });
 
 // Botón "Cotizar este pallet": preselecciona el producto en el formulario
