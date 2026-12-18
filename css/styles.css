@@ -74,6 +74,16 @@ h3 { font-size: 1.5rem; font-weight: 700; }
 .btn--small { padding: 0.5rem 1rem; font-size: 0.95rem; }
 .btn--full { width: 100%; }
 
+/* ===== Aviso de propuesta (borrar si el cliente la compra) ===== */
+.demo-banner {
+  padding: 0.45rem 1rem;
+  background: var(--wood-light);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 /* ===== Encabezado ===== */
 .header {
   position: sticky;
